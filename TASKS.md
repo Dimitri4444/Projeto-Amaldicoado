@@ -1,0 +1,316 @@
+# TASKS.md — Plano de implementação
+
+## Projeto
+
+**Plataforma Inteligente de Recomendação de Cursos Online**
+
+## Objetivo
+
+Construir um protótipo funcional de uma plataforma que utiliza perfil, interesses e histórico de aprendizagem para recomendar cursos online. O resultado deve permitir uma demonstração acadêmica clara do fluxo entre interface, API, banco de dados e mecanismo de recomendação.
+
+## Stack definida
+
+- Frontend: Next.js, React, TypeScript e Tailwind CSS.
+- Backend: Python e FastAPI.
+- Banco de dados: MongoDB.
+- Recomendação: Python e Scikit-Learn.
+
+> Nota de alinhamento: a proposta acadêmica original menciona Node.js/Express e Bootstrap. Para a implementação atual, este plano considera a arquitetura mais recente definida para Next.js + Tailwind e FastAPI. MongoDB e Scikit-Learn foram mantidos. Não desenvolver uma segunda API em Express.
+
+## Como utilizar este plano
+
+- Execute as fases na ordem indicada.
+- Trabalhe em uma tarefa por vez ou em pequenos grupos com dependências claras.
+- Antes de começar uma tarefa, confira `AGENTS.md` e o estado atual do repositório.
+- Marque `[x]` somente depois de implementar e verificar.
+- Se uma tarefa não puder ser concluída, registre o bloqueio e não simule sua conclusão.
+- Não avance para funcionalidades sofisticadas de ML antes de existir um catálogo de cursos e dados de teste confiáveis.
+
+---
+
+## Fase 0 — Preparação e decisões
+
+### T0.1 — Inspecionar o ambiente
+
+- [ ] Verificar a estrutura atual do repositório.
+- [ ] Identificar ferramentas, versões e dependências já instaladas.
+- [ ] Verificar se frontend, backend e banco já possuem configuração.
+- [ ] Identificar código existente que possa ser reutilizado.
+
+**Aceite:** existe um diagnóstico curto do estado do projeto e nenhuma estrutura existente foi substituída sem justificativa.
+
+### T0.2 — Definir estrutura inicial
+
+- [ ] Organizar ou confirmar as pastas `frontend/`, `backend/` e `docs/`.
+- [ ] Confirmar a localização de `AGENTS.md` e `TASKS.md`.
+- [ ] Criar `.gitignore`.
+- [ ] Criar `.env.example` sem segredos.
+- [ ] Documentar como iniciar cada parte do sistema.
+
+**Aceite:** a estrutura é compreensível e existe uma orientação mínima para executar o projeto localmente.
+
+---
+
+## Fase 1 — Backend e persistência
+
+### T1.1 — Inicializar a API FastAPI
+
+- [ ] Criar a aplicação FastAPI.
+- [ ] Configurar carregamento de variáveis de ambiente.
+- [ ] Criar endpoint `GET /health`.
+- [ ] Configurar CORS para o frontend local.
+- [ ] Separar configuração, rotas e inicialização.
+
+**Aceite:** a API inicia localmente, `/health` retorna sucesso e a documentação OpenAPI está acessível.
+
+### T1.2 — Conectar ao MongoDB
+
+- [ ] Definir a configuração de conexão.
+- [ ] Implementar conexão e encerramento adequados.
+- [ ] Criar camada de acesso a dados/repositórios.
+- [ ] Tratar falhas de conexão sem expor informações sensíveis.
+- [ ] Documentar como configurar MongoDB local ou serviço compatível.
+
+**Aceite:** a API consegue conectar ao banco e executar uma operação simples de leitura/escrita.
+
+### T1.3 — Definir modelos e schemas
+
+- [ ] Definir schema de usuário.
+- [ ] Definir schema de curso.
+- [ ] Definir schema de interação.
+- [ ] Definir schemas de entrada e saída com Pydantic.
+- [ ] Definir identificadores, datas e validações.
+- [ ] Evitar armazenar campos que não sejam necessários ao protótipo.
+
+**Aceite:** os dados principais possuem contratos documentados e validação consistente.
+
+### T1.4 — Implementar catálogo de cursos
+
+- [ ] Implementar `GET /courses` com paginação básica.
+- [ ] Implementar filtros por categoria, nível e/ou tags.
+- [ ] Implementar `GET /courses/{course_id}`.
+- [ ] Criar conjunto inicial de cursos de demonstração.
+- [ ] Identificar claramente os dados demonstrativos.
+
+**Aceite:** é possível listar, filtrar e consultar cursos armazenados no MongoDB.
+
+### T1.5 — Implementar autenticação e perfil
+
+- [ ] Implementar cadastro.
+- [ ] Implementar login.
+- [ ] Armazenar senhas com hash seguro.
+- [ ] Implementar proteção de rotas privadas.
+- [ ] Implementar `GET /users/me`.
+- [ ] Implementar `PATCH /users/me`.
+- [ ] Permitir registrar interesses e objetivos de aprendizagem.
+
+**Aceite:** um usuário pode se cadastrar, autenticar e consultar/atualizar seu próprio perfil sem acessar dados privados de outros usuários.
+
+---
+
+## Fase 2 — Frontend
+
+### T2.1 — Inicializar Next.js
+
+- [ ] Criar ou validar aplicação Next.js com TypeScript.
+- [ ] Configurar Tailwind CSS.
+- [ ] Definir layout global e navegação.
+- [ ] Configurar variáveis de ambiente para a URL da API.
+- [ ] Criar uma estrutura inicial de componentes e funcionalidades.
+
+**Aceite:** o frontend inicia localmente, apresenta layout responsivo e consegue alcançar a API.
+
+### T2.2 — Construir telas essenciais
+
+- [ ] Criar página inicial/apresentação.
+- [ ] Criar tela de cadastro e login.
+- [ ] Criar catálogo de cursos.
+- [ ] Criar página de detalhes do curso.
+- [ ] Criar tela de perfil e interesses.
+- [ ] Criar área de recomendações.
+
+**Aceite:** as telas principais estão navegáveis e apresentam estados de carregamento, vazio e erro.
+
+### T2.3 — Integrar frontend e backend
+
+- [ ] Centralizar chamadas HTTP em uma camada de serviço.
+- [ ] Integrar autenticação.
+- [ ] Integrar catálogo e filtros.
+- [ ] Integrar consulta e atualização do perfil.
+- [ ] Tratar erros da API de forma compreensível.
+- [ ] Evitar duplicar regras de negócio no frontend.
+
+**Aceite:** o usuário consegue executar o fluxo principal pela interface, sem depender de chamadas manuais à API.
+
+---
+
+## Fase 3 — Dados de interação
+
+### T3.1 — Registrar interações
+
+- [ ] Definir eventos suportados: visualização, favorito, início e conclusão.
+- [ ] Implementar `POST /interactions`.
+- [ ] Associar cada evento ao usuário e ao curso.
+- [ ] Registrar data/hora e tipo de interação.
+- [ ] Validar se o usuário pode registrar a interação solicitada.
+
+**Aceite:** as interações são persistidas e associadas corretamente ao usuário autenticado.
+
+### T3.2 — Consultar histórico
+
+- [ ] Criar consulta do histórico do usuário.
+- [ ] Ordenar eventos por data.
+- [ ] Evitar retornar dados de outros usuários.
+- [ ] Exibir informações relevantes no frontend.
+
+**Aceite:** o usuário consegue consultar seu próprio histórico de aprendizagem.
+
+---
+
+## Fase 4 — Sistema de recomendação
+
+### T4.1 — Preparar dados para recomendação
+
+- [ ] Definir quais campos dos cursos alimentam o recomendador.
+- [ ] Normalizar categorias, tags e descrições.
+- [ ] Preparar representação dos interesses do usuário.
+- [ ] Criar dados de teste reproduzíveis.
+- [ ] Documentar limitações e hipóteses.
+
+**Aceite:** existe uma entrada consistente para o algoritmo e um conjunto de dados de teste.
+
+### T4.2 — Implementar baseline de conteúdo
+
+- [ ] Criar módulo independente de recomendação.
+- [ ] Utilizar TF-IDF ou técnica equivalente para representar conteúdo.
+- [ ] Calcular similaridade entre perfil/interesses e cursos.
+- [ ] Ordenar cursos por relevância.
+- [ ] Excluir ou sinalizar cursos já concluídos, conforme regra definida.
+- [ ] Tratar perfil sem interesses e catálogo vazio.
+
+**Aceite:** o recomendador retorna uma lista ordenada, reproduzível e sem erros para cenários normais e de dados insuficientes.
+
+### T4.3 — Incorporar interações do usuário
+
+- [ ] Definir como favoritos, visualizações, inícios e conclusões influenciam o perfil.
+- [ ] Criar estratégia simples de ponderação das interações.
+- [ ] Combinar interesses declarados e comportamento observado.
+- [ ] Evitar que uma única interação distorça excessivamente as recomendações.
+- [ ] Documentar a fórmula ou regra aplicada.
+
+**Aceite:** interações alteram as recomendações de maneira demonstrável e documentada.
+
+### T4.4 — Integrar recomendador à API
+
+- [ ] Implementar `GET /recommendations`.
+- [ ] Recuperar perfil, interações e catálogo necessários.
+- [ ] Chamar o serviço de recomendação.
+- [ ] Retornar cursos, pontuação relativa e justificativa legível.
+- [ ] Tratar usuário novo ou ausência de dados com fallback definido.
+
+**Aceite:** a interface consegue solicitar recomendações personalizadas à API e exibir os resultados.
+
+### T4.5 — Explicar recomendações
+
+- [ ] Definir justificativas baseadas em evidências disponíveis, como tags ou categorias coincidentes.
+- [ ] Não gerar explicações que afirmem fatores não utilizados pelo algoritmo.
+- [ ] Exibir a justificativa junto de cada curso.
+- [ ] Documentar que a pontuação é relativa ao protótipo, não uma garantia de qualidade.
+
+**Aceite:** cada recomendação pode apresentar uma explicação coerente com os dados efetivamente utilizados.
+
+---
+
+## Fase 5 — Testes e avaliação
+
+### T5.1 — Testes de backend
+
+- [ ] Testar schemas e validações.
+- [ ] Testar endpoints principais.
+- [ ] Testar autenticação e autorização.
+- [ ] Testar persistência e consultas.
+- [ ] Testar recomendador com cenários conhecidos.
+- [ ] Testar ausência de perfil, histórico ou catálogo.
+
+**Aceite:** os testes automatizados relevantes passam e os casos de borda importantes estão cobertos.
+
+### T5.2 — Testes de frontend
+
+- [ ] Verificar navegação e formulários.
+- [ ] Verificar estados de carregamento, vazio e erro.
+- [ ] Verificar responsividade.
+- [ ] Verificar fluxo de autenticação.
+- [ ] Verificar exibição das recomendações.
+
+**Aceite:** os fluxos principais podem ser percorridos sem erros bloqueadores.
+
+### T5.3 — Avaliar qualidade das recomendações
+
+- [ ] Definir um pequeno conjunto de perfis de teste.
+- [ ] Definir expectativas de cursos relevantes para cada perfil.
+- [ ] Comparar resultados do recomendador com essas expectativas.
+- [ ] Registrar exemplos de recomendações adequadas e inadequadas.
+- [ ] Documentar limitações do conjunto de dados e do método.
+
+**Aceite:** existe uma avaliação demonstrável e honesta; não afirmar precisão estatística sem metodologia e dados que a sustentem.
+
+---
+
+## Fase 6 — Finalização acadêmica e demonstração
+
+### T6.1 — Preparar demonstração
+
+- [ ] Criar dados demonstrativos consistentes.
+- [ ] Preparar um usuário de demonstração sem credenciais reais.
+- [ ] Preparar roteiro: cadastro/login, perfil, catálogo, interação e recomendação.
+- [ ] Garantir que o sistema possa ser iniciado seguindo a documentação.
+
+**Aceite:** outra pessoa consegue executar o protótipo e reproduzir o fluxo de demonstração.
+
+### T6.2 — Documentar o projeto
+
+- [ ] Documentar arquitetura e tecnologias.
+- [ ] Documentar instalação e execução.
+- [ ] Documentar variáveis de ambiente.
+- [ ] Documentar endpoints principais.
+- [ ] Explicar o algoritmo de recomendação.
+- [ ] Registrar limitações, testes e resultados.
+
+**Aceite:** a documentação corresponde ao que está realmente implementado.
+
+### T6.3 — Revisão final
+
+- [ ] Remover logs de depuração e código morto.
+- [ ] Verificar ausência de segredos no repositório.
+- [ ] Executar verificações finais.
+- [ ] Revisar consistência entre implementação e objetivos acadêmicos.
+- [ ] Atualizar o status de todas as tarefas.
+
+**Aceite:** protótipo estável, documentado e pronto para apresentação.
+
+---
+
+## Fora do escopo inicial
+
+Não implementar sem necessidade comprovada ou autorização:
+
+- integração com plataformas comerciais de cursos;
+- pagamentos ou assinaturas;
+- chatbots ou tutores com LLM;
+- recomendação baseada em tendências de mercado em tempo real;
+- microsserviços e infraestrutura distribuída;
+- treinamento de modelos complexos ou deep learning;
+- implantação em produção com alta disponibilidade.
+
+Esses itens podem ser considerados como evolução futura, mas não são necessários para comprovar o objetivo principal do protótipo.
+
+## Critério global de conclusão
+
+O projeto estará apto para demonstração quando um usuário puder:
+
+1. Criar uma conta e entrar na plataforma.
+2. Informar seus interesses e objetivos.
+3. Explorar e consultar o catálogo de cursos.
+4. Interagir com cursos para formar um histórico.
+5. Receber recomendações ordenadas e justificadas.
+6. Entender, pela documentação e pela demonstração, como os dados influenciam os resultados.
