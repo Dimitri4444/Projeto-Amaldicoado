@@ -9,18 +9,22 @@ Protótipo acadêmico para explorar recomendações de cursos com base no perfil
 - `docs/`: documentação do projeto.
 - `AGENTS.md` e `TASKS.md`: diretrizes e plano de implementação.
 
-## Executar a API atual
+## Executar a API
 
-É necessário ter Python instalado e disponível como `python` no terminal. Na raiz do repositório, instale as dependências usadas pela aplicação e inicie o servidor:
+É necessário ter Python instalado e disponível como `python` no terminal. Na raiz do repositório, crie um ambiente virtual, instale as dependências e inicie o servidor:
 
 ```powershell
-python -m pip install fastapi uvicorn
+python -m venv backend/.venv
+backend/.venv/Scripts/Activate.ps1
+python -m pip install -r backend/requirements.txt
 python -m uvicorn app.main:app --reload --app-dir backend
 ```
 
+Copie `.env.example` para `.env` se quiser ajustar `CORS_ORIGINS`. A API carrega esse arquivo na inicialização; a origem padrão permitida é `http://localhost:3000`.
+
 A API fica em `http://localhost:8000`; a documentação interativa fica em `http://localhost:8000/docs` e o endpoint de saúde em `http://localhost:8000/health`.
 
-O ambiente inspecionado ainda não tem Python acessível pelo comando `python`, portanto esses comandos precisam ser executados após instalar/configurar Python. A API atual não lê o `.env.example` e ainda não usa MongoDB.
+O ambiente inspecionado ainda não tem Python acessível pelo comando `python`, portanto não foi possível validar a inicialização. A API atual ainda não usa MongoDB; essa integração será feita em T1.2.
 
 ## Frontend e banco de dados
 

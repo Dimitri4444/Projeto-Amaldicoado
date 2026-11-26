@@ -59,13 +59,16 @@ Construir um protótipo funcional de uma plataforma que utiliza perfil, interess
 
 ### T1.1 — Inicializar a API FastAPI
 
-- [ ] Criar a aplicação FastAPI.
-- [ ] Configurar carregamento de variáveis de ambiente.
-- [ ] Criar endpoint `GET /health`.
-- [ ] Configurar CORS para o frontend local.
-- [ ] Separar configuração, rotas e inicialização.
+- [x] Criar/confirmar a aplicação FastAPI.
+- [x] Configurar carregamento de variáveis de ambiente via `.env` e ambiente do processo.
+- [x] Criar/confirmar endpoint `GET /health`.
+- [x] Configurar CORS para o frontend local, com origens configuráveis.
+- [x] Separar configuração, rotas e inicialização.
+- [ ] Executar a API e verificar `/health` e `/docs` em ambiente com Python disponível.
 
-**Aceite:** a API inicia localmente, `/health` retorna sucesso e a documentação OpenAPI está acessível.
+**Implementação:** configuração em `backend/app/core/config.py`, rotas de status em `backend/app/routes/health.py` e inicialização em `backend/app/main.py`. Dependências e comandos estão documentados no `README.md` e em `backend/requirements.txt`.
+
+**Aceite:** a implementação está preparada para iniciar localmente e expõe `/health` e OpenAPI. Verificação de execução pendente: Python não está acessível neste ambiente, então a inicialização e os endpoints não foram executados nem aprovados.
 
 ### T1.2 — Conectar ao MongoDB
 
