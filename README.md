@@ -1,4 +1,4 @@
-﻿# Plataforma Inteligente de Recomendação de Cursos Online
+# Plataforma Inteligente de Recomendação de Cursos Online
 
 Protótipo acadêmico para explorar recomendações de cursos com base no perfil e no histórico de aprendizagem. O frontend usa Next.js, React, TypeScript e Tailwind CSS; a API usa FastAPI e PyMongo assíncrono.
 
@@ -39,4 +39,4 @@ Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Acesse `http://localhost:3000`. Defina `NEXT_PUBLIC_API_URL` em `frontend/.env.local` quando a API usar outro endereço. Mais instruções em `frontend/README.md`.
+Acesse `http://localhost:3000`. A interface inclui catálogo, detalhes, cadastro, login, perfil e uma página de recomendações que informa a indisponibilidade até a Fase 4. Defina `NEXT_PUBLIC_API_URL` em `frontend/.env.local` quando a API usar outro endereço. Mais instruções em `frontend/README.md`.

@@ -145,14 +145,18 @@ Construir um protótipo funcional de uma plataforma que utiliza perfil, interess
 
 ### T2.2 — Construir telas essenciais
 
-- [ ] Criar página inicial/apresentação.
-- [ ] Criar tela de cadastro e login.
-- [ ] Criar catálogo de cursos.
-- [ ] Criar página de detalhes do curso.
-- [ ] Criar tela de perfil e interesses.
-- [ ] Criar área de recomendações.
+- [x] Criar página inicial/apresentação.
+- [x] Criar tela de cadastro e login.
+- [x] Criar catálogo de cursos.
+- [x] Criar página de detalhes do curso.
+- [x] Criar tela de perfil e interesses.
+- [x] Criar área de recomendações com indisponibilidade explicitada até a Fase 4.
+- [x] Executar typecheck e build de produção.
+- [ ] Percorrer os fluxos de formulário e estados com backend e MongoDB disponíveis.
 
-**Aceite:** as telas principais estão navegáveis e apresentam estados de carregamento, vazio e erro.
+**Implementação:** rotas `/`, `/login`, `/cadastro`, `/courses`, `/courses/[courseId]`, `/perfil` e `/recomendacoes`. Cadastro, login, catálogo, detalhes e perfil consomem os endpoints já disponíveis. Estados de carregamento, vazio, erro e perfil não autenticado estão cobertos. A tela de recomendações não simula resultados antes da implementação do serviço na Fase 4.
+
+**Verificação:** typecheck e build de produção passaram. Os fluxos com dados reais continuam pendentes, pois o backend e MongoDB não estão disponíveis neste ambiente.
 
 ### T2.3 — Integrar frontend e backend
 

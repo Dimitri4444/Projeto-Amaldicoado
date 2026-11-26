@@ -10,6 +10,6 @@ Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Acesse `http://localhost:3000`. `NEXT_PUBLIC_API_URL` aponta para a API FastAPI e usa `http://localhost:8000` como padrão. A página inicial consulta `/health` e mostra os estados de carregamento, API online e indisponibilidade.
+Acesse `http://localhost:3000`. `NEXT_PUBLIC_API_URL` aponta para a API FastAPI e usa `http://localhost:8000` como padrão. As telas de catálogo, autenticação e perfil consomem os endpoints existentes. Recomendações permanecem indisponíveis até a Fase 4.
 
-Comandos disponíveis: `npm run dev`, `npm run build`, `npm run start` e `npm run typecheck`.
+O token de autenticação é mantido em `sessionStorage` neste protótipo. Comandos disponíveis: `npm run dev`, `npm run build`, `npm run start` e `npm run typecheck`.
