@@ -179,13 +179,16 @@ Construir um protótipo funcional de uma plataforma que utiliza perfil, interess
 
 ### T3.1 — Registrar interações
 
-- [ ] Definir eventos suportados: visualização, favorito, início e conclusão.
-- [ ] Implementar `POST /interactions`.
-- [ ] Associar cada evento ao usuário e ao curso.
-- [ ] Registrar data/hora e tipo de interação.
-- [ ] Validar se o usuário pode registrar a interação solicitada.
+- [x] Definir eventos suportados: visualização, favorito, início e conclusão.
+- [x] Implementar `POST /interactions`.
+- [x] Associar cada evento ao usuário autenticado e a um curso existente.
+- [x] Registrar data/hora UTC e tipo de interação no servidor.
+- [x] Validar autenticação, identificador e existência do curso.
+- [ ] Verificar gravação com API e MongoDB disponíveis.
 
-**Aceite:** as interações são persistidas e associadas corretamente ao usuário autenticado.
+**Implementação:** a rota exige bearer JWT e aceita apenas `curso_id` e `tipo`, sem permitir que o cliente escolha o usuário ou a data. IDs inválidos são rejeitados pelo schema; curso inexistente retorna 404. O contrato está em `docs/interactions.md`.
+
+**Aceite:** persistência e associação estão implementadas. A verificação operacional permanece pendente porque Python e MongoDB não estão acessíveis neste ambiente.
 
 ### T3.2 — Consultar histórico
 
