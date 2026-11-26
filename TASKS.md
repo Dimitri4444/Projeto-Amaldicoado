@@ -72,13 +72,16 @@ Construir um protótipo funcional de uma plataforma que utiliza perfil, interess
 
 ### T1.2 — Conectar ao MongoDB
 
-- [ ] Definir a configuração de conexão.
-- [ ] Implementar conexão e encerramento adequados.
-- [ ] Criar camada de acesso a dados/repositórios.
-- [ ] Tratar falhas de conexão sem expor informações sensíveis.
-- [ ] Documentar como configurar MongoDB local ou serviço compatível.
+- [x] Definir a configuração de conexão por variáveis de ambiente.
+- [x] Implementar conexão no ciclo de vida da API e encerramento adequado.
+- [x] Criar camada de acesso a dados/repositórios reutilizável.
+- [x] Tratar falhas com mensagens genéricas sem expor URI ou credenciais.
+- [x] Documentar como configurar MongoDB local ou serviço compatível.
+- [ ] Executar verificação de conexão e operação de leitura/escrita com MongoDB disponível.
 
-**Aceite:** a API consegue conectar ao banco e executar uma operação simples de leitura/escrita.
+**Implementação:** PyMongo assíncrono, `ping` durante a inicialização, fechamento no desligamento e repositório genérico em `backend/app/repositories/mongo_repository.py`. Erros MongoDB nas rotas retornam HTTP 503 com detalhe genérico. Configuração e instruções estão em `.env.example` e `README.md`.
+
+**Aceite:** conexão e estrutura de persistência estão implementadas. A execução de uma operação de leitura/escrita ainda precisa ser verificada em ambiente com Python e MongoDB; ambos não estão acessíveis neste ambiente, então o aceite operacional permanece pendente.
 
 ### T1.3 — Definir modelos e schemas
 

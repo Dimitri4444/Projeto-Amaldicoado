@@ -13,3 +13,5 @@ def _read_origins() -> list[str]:
 
 
 CORS_ORIGINS = _read_origins()
+MONGODB_URL = os.getenv("MONGODB_URL", "mongodb://localhost:27017")
+MONGODB_DATABASE = os.getenv("MONGODB_DATABASE", "trilhas_inteligentes")
