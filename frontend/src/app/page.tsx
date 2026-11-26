@@ -1,16 +1,17 @@
 import Link from "next/link";
 import { ApiStatus } from "@/components/api-status";
 import { SiteHeader } from "@/components/site-header";
+import { API_BASE_URL } from "@/lib/api";
 
 const courses = [
-  { icon: "⌘", title: "Python para começar", category: "Programação · Iniciante", match: "96%" },
-  { icon: "◒", title: "Primeiros passos em dados", category: "Análise de dados · 12h", match: "91%" },
-  { icon: "⌁", title: "Lógica que vira projeto", category: "Desenvolvimento · Prático", match: "88%" },
+  { icon: "⌘", title: "Python para começar", category: "Programação · Iniciante", match: "Demo" },
+  { icon: "◒", title: "Primeiros passos em dados", category: "Análise de dados · 12h", match: "Demo" },
+  { icon: "⌁", title: "Lógica que vira projeto", category: "Desenvolvimento · Prático", match: "Demo" },
 ];
 
 export default function Home() {
   return (
-    <div className="site-shell">
+    <div className="site-shell min-h-screen">
       <SiteHeader />
       <main>
         <section className="hero" aria-labelledby="hero-title">
@@ -20,7 +21,7 @@ export default function Home() {
             <p className="hero-copy">Descubra cursos que combinam com seus interesses e objetivos. Um caminho de aprendizagem mais claro começa entendendo o que você quer construir.</p>
             <div className="hero-actions">
               <Link className="primary-link" href="#como-funciona">Conheça a plataforma <span aria-hidden="true">→</span></Link>
-              <a className="text-link" href="http://localhost:8000/docs" target="_blank" rel="noreferrer">Ver documentação da API <span aria-hidden="true">↗</span></a>
+              <a className="text-link" href={`${API_BASE_URL}/docs`} target="_blank" rel="noreferrer">Ver documentação da API <span aria-hidden="true">↗</span></a>
             </div>
           </div>
           <div className="hero-art" aria-label="Exemplo visual de cursos recomendados" role="img">

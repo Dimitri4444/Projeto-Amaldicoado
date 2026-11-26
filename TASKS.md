@@ -136,11 +136,12 @@ Construir um protótipo funcional de uma plataforma que utiliza perfil, interess
 - [x] Definir layout global e navegação acessível.
 - [x] Configurar variável `NEXT_PUBLIC_API_URL` para a URL da API.
 - [x] Criar componentes iniciais e indicador de estado de `/health`.
-- [ ] Verificar build, início local e comunicação com a API.
+- [x] Executar typecheck, build e início local (resposta HTTP 200).
+- [ ] Confirmar a chamada de `/health` com a API FastAPI em execução.
 
 **Implementação:** aplicação em `frontend/`, página inicial responsiva, navegação, estilos Tailwind e cliente HTTP tipado para o endpoint de saúde. Instruções e configuração local em `frontend/README.md` e `frontend/.env.example`.
 
-**Aceite:** estrutura e integração com a API estão preparadas. A verificação local depende da instalação de pacotes e de uma API disponível; resultados serão registrados após a execução dessas verificações.
+**Verificação:** `npm run typecheck` e `npm run build` passaram. O servidor de produção respondeu HTTP 200. A chamada efetiva de `/health` continua pendente, pois a API FastAPI não está em execução neste ambiente.
 
 ### T2.2 — Construir telas essenciais
 

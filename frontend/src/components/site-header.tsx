@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { API_BASE_URL } from "@/lib/api";
 
 export function SiteHeader() {
   return (
@@ -11,7 +12,7 @@ export function SiteHeader() {
         <Link href="#como-funciona">Como funciona</Link>
         <Link href="#sobre">Sobre o projeto</Link>
       </nav>
-      <a className="header-link" href="http://localhost:8000/docs" target="_blank" rel="noreferrer">
+      <a className="header-link" href={`${API_BASE_URL}/docs`} target="_blank" rel="noreferrer">
         Explorar API <span aria-hidden="true">↗</span>
       </a>
     </header>
