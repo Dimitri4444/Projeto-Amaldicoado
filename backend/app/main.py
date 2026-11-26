@@ -7,6 +7,7 @@ from pymongo.errors import PyMongoError
 
 from app.core.config import CORS_ORIGINS
 from app.core.lifespan import lifespan
+from app.routes.courses import router as courses_router
 from app.routes.estudante import router as estudantes_router
 from app.routes.health import router as health_router
 from app.routes.questionario import router as questionario_router
@@ -41,3 +42,4 @@ async def mongodb_error_handler(request: Request, exc: PyMongoError) -> JSONResp
 app.include_router(health_router)
 app.include_router(estudantes_router)
 app.include_router(questionario_router)
+app.include_router(courses_router)

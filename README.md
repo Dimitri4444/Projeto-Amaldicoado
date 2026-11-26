@@ -1,4 +1,4 @@
-﻿# Plataforma Inteligente de Recomendação de Cursos Online
+# Plataforma Inteligente de Recomendação de Cursos Online
 
 Protótipo acadêmico para explorar recomendações de cursos com base no perfil e no histórico de aprendizagem. A API usa FastAPI e PyMongo assíncrono. O frontend Next.js ainda será implementado nas tarefas seguintes.
 
@@ -27,7 +27,7 @@ Inicie o servidor:
 python -m uvicorn app.main:app --reload --app-dir backend
 ```
 
-A API fica em `http://localhost:8000`; a documentação interativa fica em `http://localhost:8000/docs` e o endpoint de saúde em `http://localhost:8000/health`. A API verifica a disponibilidade do banco ao iniciar e encerra a conexão ao desligar.
+A API fica em `http://localhost:8000`; a documentação interativa fica em `http://localhost:8000/docs` e o endpoint de saúde em `http://localhost:8000/health`. A API verifica a disponibilidade do banco ao iniciar, insere seis cursos fictícios identificados como demonstrativos sem sobrescrever dados existentes e encerra a conexão ao desligar. O catálogo está disponível em `/courses`; consulte os filtros em `docs/course-catalog.md`.
 
 O ambiente inspecionado ainda não tem Python nem `mongod` acessíveis pelos comandos usuais, portanto a inicialização e a validação dos schemas não puderam ser executadas aqui.
 

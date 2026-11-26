@@ -1,4 +1,4 @@
-﻿"""Gerencia a conexão MongoDB durante o ciclo de vida da API."""
+﻿"""Gerencia conexão MongoDB e dados demonstrativos durante o ciclo de vida da API."""
 
 from contextlib import asynccontextmanager
 import logging
@@ -8,6 +8,7 @@ from pymongo.errors import PyMongoError
 
 from app.core.config import MONGODB_DATABASE
 from app.core.database import create_mongo_client
+from app.repositories.demo_course_seeder import ensure_demo_courses
 
 logger = logging.getLogger(__name__)
 
@@ -17,13 +18,15 @@ async def lifespan(app: FastAPI):
     client = create_mongo_client()
     try:
         await client.admin.command("ping")
+        database = client[MONGODB_DATABASE]
+        await ensure_demo_courses(database)
     except PyMongoError:
         await client.close()
-        logger.error("Não foi possível estabelecer conexão com o MongoDB.")
+        logger.error("Não foi possível inicializar a persistência MongoDB.")
         raise RuntimeError("Banco de dados indisponível; verifique a configuração.") from None
 
     app.state.mongo_client = client
-    app.state.database = client[MONGODB_DATABASE]
+    app.state.database = database
     try:
         yield
     finally:

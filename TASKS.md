@@ -99,13 +99,16 @@ Construir um protótipo funcional de uma plataforma que utiliza perfil, interess
 
 ### T1.4 — Implementar catálogo de cursos
 
-- [ ] Implementar `GET /courses` com paginação básica.
-- [ ] Implementar filtros por categoria, nível e/ou tags.
-- [ ] Implementar `GET /courses/{course_id}`.
-- [ ] Criar conjunto inicial de cursos de demonstração.
-- [ ] Identificar claramente os dados demonstrativos.
+- [x] Implementar `GET /courses` com paginação básica.
+- [x] Implementar filtros por categoria, nível e tags.
+- [x] Implementar `GET /courses/{course_id}`.
+- [x] Criar conjunto inicial de cursos de demonstração.
+- [x] Identificar claramente os dados demonstrativos.
+- [ ] Verificar listagem, filtros e consulta por ID contra MongoDB disponível.
 
-**Aceite:** é possível listar, filtrar e consultar cursos armazenados no MongoDB.
+**Implementação:** rotas em `backend/app/routes/courses.py`, consultas paginadas em `backend/app/repositories/course_repository.py` e seis cursos fictícios inseridos de forma idempotente durante a inicialização. Todos são sinalizados com `demonstracao: true` e não têm URL de oferta. Parâmetros e comportamento estão em `docs/course-catalog.md`.
+
+**Aceite:** endpoints, filtros e carga inicial estão implementados. A verificação integrada permanece pendente porque Python e MongoDB não estão acessíveis neste ambiente.
 
 ### T1.5 — Implementar autenticação e perfil
 

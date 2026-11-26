@@ -33,3 +33,10 @@ class CourseDocument(CourseFields):
 
 class CourseResponse(CourseDocument):
     pass
+
+
+class CourseListResponse(BaseModel):
+    items: list[CourseResponse]
+    total: int = Field(ge=0)
+    limit: int = Field(ge=1, le=100)
+    offset: int = Field(ge=0)
