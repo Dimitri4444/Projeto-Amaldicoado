@@ -43,13 +43,15 @@ Construir um protótipo funcional de uma plataforma que utiliza perfil, interess
 
 ### T0.2 — Definir estrutura inicial
 
-- [ ] Organizar ou confirmar as pastas `frontend/`, `backend/` e `docs/`.
-- [ ] Confirmar a localização de `AGENTS.md` e `TASKS.md`.
-- [ ] Criar `.gitignore`.
-- [ ] Criar `.env.example` sem segredos.
-- [ ] Documentar como iniciar cada parte do sistema.
+- [x] Organizar ou confirmar as pastas `frontend/`, `backend/` e `docs/`.
+- [x] Confirmar a localização de `AGENTS.md` e `TASKS.md`.
+- [x] Criar `.gitignore`.
+- [x] Criar `.env.example` sem segredos.
+- [x] Documentar como iniciar cada parte do sistema e registrar o que ainda não pode ser iniciado.
 
-**Aceite:** a estrutura é compreensível e existe uma orientação mínima para executar o projeto localmente.
+**Execução documentada:** o `README.md` registra a instalação das dependências atuais e o comando para iniciar a API, além dos endereços de `/health` e `/docs`. `frontend/README.md` registra que o frontend ainda não existe e será inicializado em T2.1. `docs/README.md` esclarece que as variáveis de `.env.example` ainda não são consumidas. A conexão MongoDB permanece para T1.2.
+
+**Aceite:** a estrutura é compreensível e existe uma orientação mínima para executar o projeto localmente. O frontend e o banco ainda não podem ser iniciados; essa limitação está documentada e vinculada às tarefas correspondentes.
 
 ---
 
