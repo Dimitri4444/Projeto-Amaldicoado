@@ -32,10 +32,12 @@ Construir um protótipo funcional de uma plataforma que utiliza perfil, interess
 
 ### T0.1 — Inspecionar o ambiente
 
-- [ ] Verificar a estrutura atual do repositório.
-- [ ] Identificar ferramentas, versões e dependências já instaladas.
-- [ ] Verificar se frontend, backend e banco já possuem configuração.
-- [ ] Identificar código existente que possa ser reutilizado.
+- [x] Verificar a estrutura atual do repositório.
+- [x] Identificar ferramentas, versões e dependências já instaladas.
+- [x] Verificar se frontend, backend e banco já possuem configuração.
+- [x] Identificar código existente que possa ser reutilizado.
+
+**Diagnóstico:** o repositório contém `backend/app/main.py`, rotas de estudantes e questionário e seus modelos Pydantic. A API FastAPI já declara `/` e `/health`, configura CORS para `http://localhost:3000` e inclui essas rotas. Não foram encontrados diretórios ou manifestos de dependências do frontend, configuração de banco, `.gitignore` ou `.env.example`. Node.js 20.18.0 e npm 10.8.2 estão disponíveis. O comando `python` resolve para o alias da Microsoft Store, sem Python acessível; assim, a versão e as dependências Python não puderam ser verificadas. `mongod` também não foi encontrado no PATH. Nenhum arquivo existente foi substituído durante a inspeção.
 
 **Aceite:** existe um diagnóstico curto do estado do projeto e nenhuma estrutura existente foi substituída sem justificativa.
 
