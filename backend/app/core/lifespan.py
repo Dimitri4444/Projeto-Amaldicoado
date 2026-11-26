@@ -6,7 +6,7 @@ import logging
 from fastapi import FastAPI
 from pymongo.errors import PyMongoError
 
-from app.core.config import MONGODB_DATABASE
+from app.core.config import MONGODB_DATABASE, validate_auth_config
 from app.core.database import create_mongo_client
 from app.repositories.demo_course_seeder import ensure_demo_courses
 
@@ -15,10 +15,12 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    validate_auth_config()
     client = create_mongo_client()
     try:
         await client.admin.command("ping")
         database = client[MONGODB_DATABASE]
+        await database["users"].create_index("email", unique=True)
         await ensure_demo_courses(database)
     except PyMongoError:
         await client.close()

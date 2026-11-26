@@ -112,15 +112,18 @@ Construir um protótipo funcional de uma plataforma que utiliza perfil, interess
 
 ### T1.5 — Implementar autenticação e perfil
 
-- [ ] Implementar cadastro.
-- [ ] Implementar login.
-- [ ] Armazenar senhas com hash seguro.
-- [ ] Implementar proteção de rotas privadas.
-- [ ] Implementar `GET /users/me`.
-- [ ] Implementar `PATCH /users/me`.
-- [ ] Permitir registrar interesses e objetivos de aprendizagem.
+- [x] Implementar cadastro.
+- [x] Implementar login.
+- [x] Armazenar senhas com hash Argon2.
+- [x] Implementar proteção de rotas privadas por bearer JWT.
+- [x] Implementar `GET /users/me`.
+- [x] Implementar `PATCH /users/me`.
+- [x] Permitir registrar interesses e objetivos de aprendizagem.
+- [ ] Verificar cadastro, login, autorização e atualização do perfil com MongoDB disponível.
 
-**Aceite:** um usuário pode se cadastrar, autenticar e consultar/atualizar seu próprio perfil sem acessar dados privados de outros usuários.
+**Implementação:** endpoints em `/auth/register`, `/auth/login`, `/users/me`; hash Argon2, JWT HS256 com expiração e chave configurada fora do código; índice único para e-mail; respostas de perfil omitem senha e hash. Configuração e fluxo estão em `docs/auth-profile.md`.
+
+**Aceite:** fluxo e proteção estão implementados. A verificação integrada permanece pendente porque Python e MongoDB não estão acessíveis neste ambiente.
 
 ---
 

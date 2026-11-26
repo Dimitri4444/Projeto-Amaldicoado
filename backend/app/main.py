@@ -7,6 +7,8 @@ from pymongo.errors import PyMongoError
 
 from app.core.config import CORS_ORIGINS
 from app.core.lifespan import lifespan
+from app.api.auth import router as auth_router
+from app.api.users import router as users_router
 from app.routes.courses import router as courses_router
 from app.routes.estudante import router as estudantes_router
 from app.routes.health import router as health_router
@@ -43,3 +45,5 @@ app.include_router(health_router)
 app.include_router(estudantes_router)
 app.include_router(questionario_router)
 app.include_router(courses_router)
+app.include_router(auth_router)
+app.include_router(users_router)

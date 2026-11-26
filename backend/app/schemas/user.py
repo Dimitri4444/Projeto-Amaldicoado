@@ -25,6 +25,18 @@ class UserCreate(BaseModel):
         return normalized
 
 
+class UserLogin(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    email: EmailStr
+    senha: str = Field(min_length=1, max_length=128, repr=False)
+
+
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+
+
 class UserDocument(BaseModel):
     model_config = ConfigDict(populate_by_name=True, extra="forbid")
 
@@ -53,3 +65,10 @@ class UserProfileUpdate(BaseModel):
 
     interesses: list[str] | None = Field(default=None, max_length=30)
     objetivos_aprendizagem: list[str] | None = Field(default=None, max_length=20)
+
+    @field_validator("interesses", "objetivos_aprendizagem", mode="before")
+    @classmethod
+    def rejeitar_nulos(cls, value: object) -> object:
+        if value is None:
+            raise ValueError("Envie uma lista; use uma lista vazia para limpar o campo.")
+        return value
