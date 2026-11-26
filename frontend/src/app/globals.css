@@ -198,3 +198,14 @@ a.history-course:hover { color: var(--green); }
   .history-item { gap: 9px; }
   .history-date { max-width: 92px; text-align: right; line-height: 1.5; }
 }
+.recommendation-heading { margin: 8px 0 18px; }
+.recommendation-heading h2 { margin: 0 0 6px; font-family: Georgia, serif; font-size: 25px; font-weight: 400; }
+.recommendation-heading p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.recommendation-list { display: grid; gap: 12px; }
+.recommendation-card { padding: 21px; border: 1px solid #e5eae1; border-radius: 9px; background: #fff; }
+.recommendation-card h2 { margin: 13px 0 7px; font-size: 16px; }
+.recommendation-card h2 a:hover { color: var(--green); }
+.recommendation-reason { margin: 0; color: #536b5e; font-size: 12px; line-height: 1.65; }
+.recommendation-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 15px; color: #7b8980; font-size: 10px; }
+.relative-score { color: #557b63; }
+.score-note { margin-top: 17px; color: #849087; font-size: 10px; line-height: 1.6; }

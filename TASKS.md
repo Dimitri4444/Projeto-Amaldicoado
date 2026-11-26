@@ -210,53 +210,68 @@ Construir um protótipo funcional de uma plataforma que utiliza perfil, interess
 
 ### T4.1 — Preparar dados para recomendação
 
-- [ ] Definir quais campos dos cursos alimentam o recomendador.
-- [ ] Normalizar categorias, tags e descrições.
-- [ ] Preparar representação dos interesses do usuário.
-- [ ] Criar dados de teste reproduzíveis.
-- [ ] Documentar limitações e hipóteses.
+- [x] Definir campos: título, descrição, categoria, nível e tags.
+- [x] Normalizar texto do curso e do perfil.
+- [x] Preparar interesses e objetivos como representação do usuário.
+- [x] Usar catálogo demonstrativo e perfis de referência reproduzíveis.
+- [x] Documentar limitações e hipóteses.
 
-**Aceite:** existe uma entrada consistente para o algoritmo e um conjunto de dados de teste.
+**Implementação:** preparadores em `backend/app/services/recommender.py`; cenários qualitativos e campos em `docs/recommendations.md`.
+
+**Aceite:** entrada consistente e dados demonstrativos reproduzíveis estão definidos.
 
 ### T4.2 — Implementar baseline de conteúdo
 
-- [ ] Criar módulo independente de recomendação.
-- [ ] Utilizar TF-IDF ou técnica equivalente para representar conteúdo.
-- [ ] Calcular similaridade entre perfil/interesses e cursos.
-- [ ] Ordenar cursos por relevância.
-- [ ] Excluir ou sinalizar cursos já concluídos, conforme regra definida.
-- [ ] Tratar perfil sem interesses e catálogo vazio.
+- [x] Criar módulo independente de recomendação.
+- [x] Utilizar TF-IDF para representar conteúdo.
+- [x] Calcular similaridade cosseno entre perfil e cursos.
+- [x] Ordenar por relevância com desempate determinístico.
+- [x] Excluir cursos já concluídos.
+- [x] Tratar perfil sem sinais comparáveis e catálogo vazio com fallback.
+- [ ] Executar cenários no ambiente Python.
 
-**Aceite:** o recomendador retorna uma lista ordenada, reproduzível e sem erros para cenários normais e de dados insuficientes.
+**Implementação:** baseline em `backend/app/services/recommender.py`; score em faixa relativa `0–1` e fallback sem score personalizado quando não há conteúdo comparável.
+
+**Aceite:** comportamento está implementado e documentado; execução permanece pendente porque Python não está disponível neste ambiente.
 
 ### T4.3 — Incorporar interações do usuário
 
-- [ ] Definir como favoritos, visualizações, inícios e conclusões influenciam o perfil.
-- [ ] Criar estratégia simples de ponderação das interações.
-- [ ] Combinar interesses declarados e comportamento observado.
-- [ ] Evitar que uma única interação distorça excessivamente as recomendações.
-- [ ] Documentar a fórmula ou regra aplicada.
+- [x] Definir pesos para favoritos, visualizações, inícios e conclusões.
+- [x] Limitar a contribuição acumulada por curso.
+- [x] Combinar perfil declarado e histórico em proporção documentada.
+- [x] Excluir cursos concluídos da lista recomendada.
+- [x] Documentar fórmula e limitações.
+- [ ] Demonstrar mudança das recomendações com dados MongoDB.
 
-**Aceite:** interações alteram as recomendações de maneira demonstrável e documentada.
+**Regra:** visualização `0,2`, favorito `1,5`, início `1,0`, conclusão `0,5`; teto `2,0` por curso; combinação `75%` perfil e `25%` histórico quando ambas as fontes são úteis.
+
+**Aceite:** regra implementada; demonstração integrada pendente sem ambiente Python/MongoDB.
 
 ### T4.4 — Integrar recomendador à API
 
-- [ ] Implementar `GET /recommendations`.
-- [ ] Recuperar perfil, interações e catálogo necessários.
-- [ ] Chamar o serviço de recomendação.
-- [ ] Retornar cursos, pontuação relativa e justificativa legível.
-- [ ] Tratar usuário novo ou ausência de dados com fallback definido.
+- [x] Implementar `GET /recommendations` protegido por autenticação.
+- [x] Recuperar perfil, histórico recente e catálogo.
+- [x] Chamar serviço independente de recomendação.
+- [x] Retornar curso, pontuação relativa e justificativa.
+- [x] Tratar ausência de perfil/histórico e catálogo vazio.
+- [x] Integrar a tela de recomendações ao endpoint.
+- [ ] Validar fluxo com backend e MongoDB ativos.
 
-**Aceite:** a interface consegue solicitar recomendações personalizadas à API e exibir os resultados.
+**Implementação:** rota em `backend/app/api/recommendations.py`; a tela `/recomendacoes` diferencia sugestões personalizadas de fallback e estados de carregamento, erro e ausência de sessão.
+
+**Aceite:** integração implementada; validação ponta a ponta pendente porque Python e MongoDB não estão disponíveis neste ambiente.
 
 ### T4.5 — Explicar recomendações
 
-- [ ] Definir justificativas baseadas em evidências disponíveis, como tags ou categorias coincidentes.
-- [ ] Não gerar explicações que afirmem fatores não utilizados pelo algoritmo.
-- [ ] Exibir a justificativa junto de cada curso.
-- [ ] Documentar que a pontuação é relativa ao protótipo, não uma garantia de qualidade.
+- [x] Basear justificativas em interesses, objetivos, tags e texto usados pelo algoritmo.
+- [x] Evitar alegações sobre fatores que não entram no cálculo.
+- [x] Exibir justificativa junto de cada curso recomendado.
+- [x] Identificar score como similaridade relativa, sem promessa de qualidade.
+- [x] Documentar explicações e limitações.
 
-**Aceite:** cada recomendação pode apresentar uma explicação coerente com os dados efetivamente utilizados.
+**Implementação:** `justificativa` é produzida pelo serviço e exibida na tela. Fallback é declarado como catálogo inicial, sem personalização nem pontuação.
+
+**Aceite:** explicações acompanham os dados e operações efetivamente utilizados.
 
 ---
 

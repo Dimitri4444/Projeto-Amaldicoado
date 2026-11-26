@@ -1,4 +1,4 @@
-﻿"""Consultas do histórico de interações do usuário."""
+"""Consultas do histórico de interações do usuário."""
 
 from typing import Any
 
@@ -48,3 +48,9 @@ class InteractionRepository:
         ]
         items = await self.collection.aggregate(pipeline).to_list(length=limit)
         return items, total
+
+    async def recent_for_user(self, user_id: ObjectId, *, limit: int = 100) -> list[dict[str, Any]]:
+        cursor = self.collection.find({"usuario_id": user_id}).sort(
+            [("ocorrido_em", -1), ("_id", -1)]
+        ).limit(limit)
+        return await cursor.to_list(length=limit)

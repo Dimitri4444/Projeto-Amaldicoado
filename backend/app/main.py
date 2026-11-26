@@ -9,6 +9,7 @@ from app.core.config import CORS_ORIGINS
 from app.core.lifespan import lifespan
 from app.api.auth import router as auth_router
 from app.api.interactions import router as interactions_router
+from app.api.recommendations import router as recommendations_router
 from app.api.users import router as users_router
 from app.routes.courses import router as courses_router
 from app.routes.estudante import router as estudantes_router
@@ -49,3 +50,4 @@ app.include_router(courses_router)
 app.include_router(auth_router)
 app.include_router(users_router)
 app.include_router(interactions_router)
+app.include_router(recommendations_router)

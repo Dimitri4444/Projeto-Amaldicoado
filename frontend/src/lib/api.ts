@@ -19,6 +19,12 @@ export type InteractionHistoryItem = {
   curso_categoria: string | null;
 };
 export type InteractionHistory = { items: InteractionHistoryItem[]; total: number; limit: number; offset: number };
+export type RecommendationItem = {
+  curso: Course;
+  pontuacao_relativa: number | null;
+  justificativa: string;
+};
+export type RecommendationList = { personalizada: boolean; items: RecommendationItem[] };
 export type RegisterInput = {
   nome: string; email: string; senha: string; interesses: string[]; objetivos_aprendizagem: string[];
 };
@@ -101,4 +107,8 @@ export function updateMyProfile(input: { interesses: string[]; objetivos_aprendi
 export function getMyInteractionHistory(offset = 0, limit = 20): Promise<InteractionHistory> {
   const params = new URLSearchParams({ limit: String(limit), offset: String(offset) });
   return request(`/interactions?${params.toString()}`, { headers: authenticatedHeaders() });
+}
+export function getMyRecommendations(limit = 10): Promise<RecommendationList> {
+  const params = new URLSearchParams({ limit: String(limit) });
+  return request(`/recommendations?${params.toString()}`, { headers: authenticatedHeaders() });
 }

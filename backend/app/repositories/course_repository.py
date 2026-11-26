@@ -1,4 +1,4 @@
-﻿"""Acesso paginado e filtrado ao catálogo MongoDB."""
+"""Acesso paginado e filtrado ao catálogo MongoDB."""
 
 from typing import Any
 
@@ -39,3 +39,7 @@ class CourseRepository:
 
     async def get_by_id(self, course_id: ObjectId) -> dict[str, Any] | None:
         return await self.collection.find_one({"_id": course_id})
+
+    async def list_for_recommendation(self, *, limit: int = 500) -> list[dict[str, Any]]:
+        cursor = self.collection.find({}).sort("titulo", 1).limit(limit)
+        return await cursor.to_list(length=limit)
