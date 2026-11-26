@@ -192,12 +192,17 @@ Construir um protótipo funcional de uma plataforma que utiliza perfil, interess
 
 ### T3.2 — Consultar histórico
 
-- [ ] Criar consulta do histórico do usuário.
-- [ ] Ordenar eventos por data.
-- [ ] Evitar retornar dados de outros usuários.
-- [ ] Exibir informações relevantes no frontend.
+- [x] Criar `GET /interactions` com paginação.
+- [x] Ordenar eventos por data decrescente.
+- [x] Restringir consulta ao usuário autenticado no token.
+- [x] Exibir curso, tipo e data no frontend.
+- [x] Cobrir estados de carregamento, vazio, erro e sessão ausente.
+- [x] Executar typecheck e build de produção.
+- [ ] Verificar consulta com usuários e interações armazenados no MongoDB.
 
-**Aceite:** o usuário consegue consultar seu próprio histórico de aprendizagem.
+**Implementação:** agregação filtra pelo usuário antes de ordenar/paginar e associa título/categoria do curso. A rota não aceita user ID como parâmetro. A tela `/historico` é privada e mostra eventos do mais recente ao mais antigo, com carregamento incremental.
+
+**Verificação:** `npm run typecheck` e `npm run build` passaram. A validação integrada da consulta permanece pendente sem Python e MongoDB disponíveis neste ambiente.
 
 ---
 

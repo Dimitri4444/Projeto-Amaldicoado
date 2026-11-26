@@ -10,6 +10,15 @@ export type UserProfile = {
   objetivos_aprendizagem: string[]; criado_em: string;
 };
 export type CourseFilters = { categoria?: string; nivel?: string; tag?: string };
+export type InteractionHistoryItem = {
+  _id: string;
+  curso_id: string;
+  tipo: "visualizacao" | "favorito" | "inicio" | "conclusao";
+  ocorrido_em: string;
+  curso_titulo: string | null;
+  curso_categoria: string | null;
+};
+export type InteractionHistory = { items: InteractionHistoryItem[]; total: number; limit: number; offset: number };
 export type RegisterInput = {
   nome: string; email: string; senha: string; interesses: string[]; objetivos_aprendizagem: string[];
 };
@@ -87,4 +96,9 @@ export function getMyProfile(): Promise<UserProfile> {
 }
 export function updateMyProfile(input: { interesses: string[]; objetivos_aprendizagem: string[] }): Promise<UserProfile> {
   return request("/users/me", { method: "PATCH", headers: authenticatedHeaders(), body: JSON.stringify(input) });
+}
+
+export function getMyInteractionHistory(offset = 0, limit = 20): Promise<InteractionHistory> {
+  const params = new URLSearchParams({ limit: String(limit), offset: String(offset) });
+  return request(`/interactions?${params.toString()}`, { headers: authenticatedHeaders() });
 }

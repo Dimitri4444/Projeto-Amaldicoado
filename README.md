@@ -26,7 +26,7 @@ Configure `JWT_SECRET_KEY` conforme `docs/auth-profile.md`, além de `MONGODB_UR
 python -m uvicorn app.main:app --reload --app-dir backend
 ```
 
-A API fica em `http://localhost:8000`; OpenAPI em `/docs` e saúde em `/health`. Interações autenticadas são registradas em `POST /interactions`; detalhes do contrato em `docs/interactions.md`.
+A API fica em `http://localhost:8000`; OpenAPI em `/docs` e saúde em `/health`. Interações autenticadas são registradas em `POST /interactions` e consultadas em `GET /interactions`; detalhes em `docs/interactions.md` e `docs/interaction-history.md`.
 
 ## Executar o frontend
 

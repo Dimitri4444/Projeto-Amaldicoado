@@ -176,3 +176,25 @@ a { color: inherit; text-decoration: none; }
   .detail-facts { grid-template-columns: 1fr; gap: 16px; }
   .course-detail-card { padding: 22px; }
 }
+.history-page { max-width: 860px; }
+.history-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid #e5eae1; }
+.history-item { display: flex; align-items: center; gap: 14px; padding: 17px 4px; border-bottom: 1px solid #e8ece5; }
+.history-marker { display: grid; width: 36px; height: 36px; flex: 0 0 36px; place-items: center; border-radius: 50%; background: #edf3e8; color: #558062; font-size: 16px; }
+.history-favorito { background: #f7ece8; color: #a56459; }
+.history-inicio { background: #edf0f6; color: #63759a; font-size: 12px; }
+.history-conclusao { background: #e6f2e9; color: #367a51; }
+.history-content { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 4px; }
+.history-event { color: #75847b; font-size: 10px; }
+.history-course { overflow: hidden; color: var(--ink); font-size: 13px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+a.history-course:hover { color: var(--green); }
+.history-course-unavailable { color: #89948d; font-weight: 500; }
+.history-category { color: #859188; font-size: 10px; }
+.history-date { flex: 0 0 auto; color: #78867e; font-size: 10px; }
+.history-count { color: #7b8980; font-size: 11px; text-align: center; }
+.history-more { display: block; margin: 14px auto; }
+@media (max-width: 760px) {
+  .site-header { height: auto; flex-wrap: wrap; padding: 12px 0; }
+  .main-nav { display: flex; order: 3; width: 100%; justify-content: space-between; gap: 7px; margin-top: 12px; font-size: 10px; }
+  .history-item { gap: 9px; }
+  .history-date { max-width: 92px; text-align: right; line-height: 1.5; }
+}
