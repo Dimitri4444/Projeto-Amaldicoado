@@ -85,14 +85,17 @@ Construir um protótipo funcional de uma plataforma que utiliza perfil, interess
 
 ### T1.3 — Definir modelos e schemas
 
-- [ ] Definir schema de usuário.
-- [ ] Definir schema de curso.
-- [ ] Definir schema de interação.
-- [ ] Definir schemas de entrada e saída com Pydantic.
-- [ ] Definir identificadores, datas e validações.
-- [ ] Evitar armazenar campos que não sejam necessários ao protótipo.
+- [x] Definir schema de usuário.
+- [x] Definir schema de curso.
+- [x] Definir schema de interação.
+- [x] Definir schemas de entrada e saída com Pydantic.
+- [x] Definir identificadores, datas e validações.
+- [x] Evitar armazenar campos que não sejam necessários ao protótipo.
+- [ ] Executar validações dos schemas em ambiente Python disponível.
 
-**Aceite:** os dados principais possuem contratos documentados e validação consistente.
+**Implementação:** contratos de entrada, documento e resposta em `backend/app/schemas/`, com identificadores MongoDB validados, datas de interação normalizadas para UTC e resposta de usuário sem senha/hash. Os campos e regras estão descritos em `docs/schemas.md`. Rotas existentes ainda usam os modelos legados até as tarefas de integração.
+
+**Aceite:** os contratos e validações estão definidos e documentados. A execução das validações permanece pendente porque Python não está acessível neste ambiente.
 
 ### T1.4 — Implementar catálogo de cursos
 

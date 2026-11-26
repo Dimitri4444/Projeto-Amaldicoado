@@ -4,9 +4,9 @@ Protótipo acadêmico para explorar recomendações de cursos com base no perfil
 
 ## Estrutura atual
 
-- `backend/`: API FastAPI, conexão MongoDB e repositórios.
+- `backend/`: API FastAPI, conexão MongoDB, schemas Pydantic e repositórios.
 - `frontend/`: reservado para a aplicação Next.js (T2.1).
-- `docs/`: documentação do projeto.
+- `docs/`: documentação do projeto e dos contratos de dados.
 - `AGENTS.md` e `TASKS.md`: diretrizes e plano de implementação.
 
 ## Executar a API
@@ -29,7 +29,7 @@ python -m uvicorn app.main:app --reload --app-dir backend
 
 A API fica em `http://localhost:8000`; a documentação interativa fica em `http://localhost:8000/docs` e o endpoint de saúde em `http://localhost:8000/health`. A API verifica a disponibilidade do banco ao iniciar e encerra a conexão ao desligar.
 
-O ambiente inspecionado ainda não tem Python nem `mongod` acessíveis pelos comandos usuais, portanto a conexão e a inicialização não puderam ser validadas aqui.
+O ambiente inspecionado ainda não tem Python nem `mongod` acessíveis pelos comandos usuais, portanto a inicialização e a validação dos schemas não puderam ser executadas aqui.
 
 ## Frontend
 
