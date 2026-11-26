@@ -3,23 +3,23 @@ import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { StatePanel } from "@/components/state-panel";
-import { getMyProfile, updateMyProfile, type UserProfile } from "@/lib/api";
+import { getAccessToken, getMyProfile, updateMyProfile, type UserProfile } from "@/lib/api";
 const splitList = (value: string) => value.split(",").map((item) => item.trim()).filter(Boolean);
 export default function ProfilePage() {
   const [profile, setProfile] = useState<UserProfile | null>(null); const [interests, setInterests] = useState(""); const [goals, setGoals] = useState("");
   const [state, setState] = useState<"loading" | "ready" | "unauthenticated" | "error">("loading");
   const [error, setError] = useState(""); const [saved, setSaved] = useState(false); const [submitting, setSubmitting] = useState(false);
   useEffect(() => {
-    const token = window.sessionStorage.getItem("trilhas_access_token");
+    const token = getAccessToken();
     if (!token) { setState("unauthenticated"); return; }
-    getMyProfile(token).then((user) => { setProfile(user); setInterests(user.interesses.join(", ")); setGoals(user.objetivos_aprendizagem.join(", ")); setState("ready"); })
+    getMyProfile().then((user) => { setProfile(user); setInterests(user.interesses.join(", ")); setGoals(user.objetivos_aprendizagem.join(", ")); setState("ready"); })
       .catch((cause: unknown) => { setError(cause instanceof Error ? cause.message : "Não foi possível carregar o perfil."); setState("error"); });
   }, []);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setSaved(false); setSubmitting(true); setError("");
-    const token = window.sessionStorage.getItem("trilhas_access_token");
+    const token = getAccessToken();
     if (!token) { setState("unauthenticated"); setSubmitting(false); return; }
-    try { const user = await updateMyProfile(token, { interesses: splitList(interests), objetivos_aprendizagem: splitList(goals) }); setProfile(user); setSaved(true); }
+    try { const user = await updateMyProfile({ interesses: splitList(interests), objetivos_aprendizagem: splitList(goals) }); setProfile(user); setSaved(true); }
     catch (cause) { setError(cause instanceof Error ? cause.message : "Não foi possível salvar o perfil."); }
     finally { setSubmitting(false); }
   }

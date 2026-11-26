@@ -160,14 +160,18 @@ Construir um protótipo funcional de uma plataforma que utiliza perfil, interess
 
 ### T2.3 — Integrar frontend e backend
 
-- [ ] Centralizar chamadas HTTP em uma camada de serviço.
-- [ ] Integrar autenticação.
-- [ ] Integrar catálogo e filtros.
-- [ ] Integrar consulta e atualização do perfil.
-- [ ] Tratar erros da API de forma compreensível.
-- [ ] Evitar duplicar regras de negócio no frontend.
+- [x] Centralizar chamadas HTTP e sessão bearer em `frontend/src/lib/api.ts`.
+- [x] Integrar cadastro e login com a API.
+- [x] Integrar catálogo, detalhes e filtros.
+- [x] Integrar consulta e atualização do próprio perfil.
+- [x] Tratar erros HTTP, validação e indisponibilidade da API com mensagens compreensíveis.
+- [x] Manter regras de negócio no backend; o frontend apenas envia filtros e dados de perfil.
+- [x] Executar typecheck e build de produção.
+- [ ] Percorrer cadastro, login, catálogo e edição do perfil com API e MongoDB ativos.
 
-**Aceite:** o usuário consegue executar o fluxo principal pela interface, sem depender de chamadas manuais à API.
+**Implementação:** serviço HTTP centralizado, armazenamento de token por sessão do navegador, redirecionamento após cadastro/login, remoção do token em resposta 401 e apresentação de erros de conexão e validação. O contrato de recomendações segue indisponível até a Fase 4.
+
+**Verificação:** `npm run typecheck` e `npm run build` passaram. O fluxo integrado permanece pendente sem Python, MongoDB e API em execução neste ambiente.
 
 ---
 
