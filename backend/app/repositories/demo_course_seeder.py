@@ -1,4 +1,4 @@
-﻿"""Insere cursos de demonstração ausentes, sem sobrescrever dados existentes."""
+"""Insert missing demo courses without overwriting existing data."""
 
 from typing import Any
 
@@ -9,7 +9,8 @@ from app.schemas.course import CourseCreate
 async def ensure_demo_courses(database: Any) -> None:
     collection = database["courses"]
     for demo in DEMO_COURSES:
-        course = CourseCreate.model_validate(demo).model_dump(mode="json")
+        course_data = {key: value for key, value in demo.items() if key != "_id"}
+        course = CourseCreate.model_validate(course_data).model_dump(mode="json")
         await collection.update_one(
             {"_id": demo["_id"]},
             {"$setOnInsert": course},
