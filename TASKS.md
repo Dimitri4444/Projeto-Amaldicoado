@@ -64,11 +64,11 @@ Construir um protótipo funcional de uma plataforma que utiliza perfil, interess
 - [x] Criar/confirmar endpoint `GET /health`.
 - [x] Configurar CORS para o frontend local, com origens configuráveis.
 - [x] Separar configuração, rotas e inicialização.
-- [ ] Executar a API e verificar `/health` e `/docs` em ambiente com Python disponível.
+- [x] Executar a API e verificar `/health` e `/docs` em ambiente com Python disponível.
 
 **Implementação:** configuração em `backend/app/core/config.py`, rotas de status em `backend/app/routes/health.py` e inicialização em `backend/app/main.py`. Dependências e comandos estão documentados no `README.md` e em `backend/requirements.txt`.
 
-**Aceite:** a implementação está preparada para iniciar localmente e expõe `/health` e OpenAPI. Verificação de execução pendente: Python não está acessível neste ambiente, então a inicialização e os endpoints não foram executados nem aprovados.
+**Verificação:** Python 3.15.2 e dependências instaladas em `backend/.venv`. API iniciada em `http://127.0.0.1:8000` com MongoDB local; `/health` e `/docs` responderam HTTP 200. O seeder foi ajustado para excluir `_id` antes da validação Pydantic.
 
 ### T1.2 — Conectar ao MongoDB
 
