@@ -8,6 +8,7 @@ from app.repositories.interaction_repository import InteractionRepository
 from app.schemas.course import CourseResponse
 from app.schemas.recommendation import RecommendationItem, RecommendationResponse
 from app.services.recommender import recommend_courses
+from app.services.ai_recommendations import recommend_with_gemini
 
 router = APIRouter(tags=["Recomendações"])
 
@@ -32,3 +33,14 @@ async def listar_recomendacoes(
             for item in ranked
         ],
     )
+
+
+@router.post("/recommendations/generate", response_model=RecommendationResponse)
+async def gerar_recomendacoes_com_ia(
+    request: Request,
+    limit: int = Query(default=10, ge=1, le=20),
+    user: dict = Depends(get_current_user),
+) -> RecommendationResponse:
+    courses = await CourseRepository.from_request(request).list_for_recommendation()
+    interactions = await InteractionRepository.from_request(request).recent_for_user(user["_id"])
+    return await recommend_with_gemini(user, courses, interactions, limit=limit)

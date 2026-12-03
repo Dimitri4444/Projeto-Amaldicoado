@@ -27,6 +27,10 @@ Pesos por evento: visualização `0,2`, favorito `1,5`, início `1,0`, conclusã
 
 As justificativas citam interesses/objetivos que aparecem nos metadados do curso, tags compartilhadas com cursos previamente marcados, ou a proximidade lexical entre título, descrição, categoria e tags. Quando não há sinal suficiente, a resposta informa que são sugestões iniciais do catálogo. O frontend mostra a justificativa junto de cada curso e não rotula fallback como personalização.
 
+## Refinamento com Gemini
+
+`POST /recommendations/generate?limit=10` pede ao Gemini para reordenar candidatos selecionados pelo TF-IDF. O modelo não pode introduzir cursos: cada ID e justificativa são validados contra o catálogo. A resposta contém `origem` (`gemini` ou `baseline`) e, em caso de fallback, um aviso. `GET /recommendations` permanece local e não aciona o provedor. Configuração, privacidade e limitações estão em `ai-learning-paths.md`.
+
 ## Limitações
 
 O catálogo é pequeno e fictício, TF-IDF depende de sobreposição lexical e a pontuação muda quando catálogo/perfil mudam. Não há avaliação quantitativa, treinamento supervisionado, tendências de mercado nem inferência de qualidade. O cálculo é feito por requisição; não há artefato de modelo persistido.

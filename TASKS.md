@@ -279,6 +279,27 @@ Construir um protótipo funcional de uma plataforma que utiliza perfil, interess
 
 **Aceite:** explicações acompanham os dados e operações efetivamente utilizados.
 
+### T4.6 — Refinar recomendações com Gemini
+
+- [x] Manter o ranking TF-IDF como baseline e limitar candidatos enviados ao provedor.
+- [x] Solicitar reordenação e justificativas somente para cursos do catálogo.
+- [x] Validar resposta estruturada e IDs; usar baseline se o provedor falhar.
+- [x] Preservar segredos no backend e informar os dados enviados ao provedor.
+
+**Implementação:** `POST /recommendations/generate` usa o SDK oficial `google-genai`; a tela permite acionar a geração e identifica a origem. Respostas inválidas ou indisponibilidade mantêm o fluxo via baseline.
+
+### T4.7 — Gerar e salvar trilhas de aprendizagem
+
+- [x] Gerar uma sequência progressiva limitada a cursos existentes.
+- [x] Validar e persistir trilhas vinculadas ao usuário autenticado.
+- [x] Disponibilizar criação, listagem e consulta de trilhas.
+- [x] Integrar formulário e histórico de trilhas no frontend.
+- [x] Documentar privacidade, fallback e limitações do provedor.
+
+**Implementação:** endpoints em `backend/app/api/learning_paths.py`; serviço com validação de IDs e baseline local; interface em `/trilhas`.
+
+**Verificação:** resposta estruturada do Gemini validada contra o catálogo real. O endpoint respondeu HTTP 201 e salvou uma trilha de fallback durante erros 500 intermitentes do provedor. Recomendações autenticadas responderam HTTP 200 com `origem: gemini` em uma execução integrada. Contas de teste foram removidas.
+
 ---
 
 ## Fase 5 — Testes e avaliação

@@ -8,6 +8,7 @@ from pymongo.errors import PyMongoError
 from app.core.lifespan import lifespan
 from app.api.auth import router as auth_router
 from app.api.interactions import router as interactions_router
+from app.api.learning_paths import router as learning_paths_router
 from app.api.recommendations import router as recommendations_router
 from app.api.users import router as users_router
 from app.routes.courses import router as courses_router
@@ -41,6 +42,7 @@ api.include_router(auth_router)
 api.include_router(users_router)
 api.include_router(interactions_router)
 api.include_router(recommendations_router)
+api.include_router(learning_paths_router)
 
 # CORS permissivo para o protótipo local. Envolvendo a aplicação inteira,
 # também adiciona os cabeçalhos nas respostas de erro geradas pelo FastAPI.

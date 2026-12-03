@@ -24,7 +24,29 @@ export type RecommendationItem = {
   pontuacao_relativa: number | null;
   justificativa: string;
 };
-export type RecommendationList = { personalizada: boolean; items: RecommendationItem[] };
+export type RecommendationList = {
+  personalizada: boolean;
+  items: RecommendationItem[];
+  origem: "baseline" | "gemini";
+  aviso: string | null;
+};
+export type LearningPathStep = {
+  ordem: number;
+  curso: Course;
+  objetivo: string;
+  justificativa: string;
+};
+export type LearningPath = {
+  _id: string;
+  titulo: string;
+  descricao: string;
+  objetivo: string;
+  etapas: LearningPathStep[];
+  origem: "baseline" | "gemini";
+  modelo: string | null;
+  criado_em: string;
+};
+export type LearningPathList = { items: LearningPath[]; total: number; limit: number; offset: number };
 export type RegisterInput = {
   nome: string; email: string; senha: string; interesses: string[]; objetivos_aprendizagem: string[];
 };
@@ -111,4 +133,25 @@ export function getMyInteractionHistory(offset = 0, limit = 20): Promise<Interac
 export function getMyRecommendations(limit = 10): Promise<RecommendationList> {
   const params = new URLSearchParams({ limit: String(limit) });
   return request(`/recommendations?${params.toString()}`, { headers: authenticatedHeaders() });
+}
+export function generateMyAIRecommendations(limit = 10): Promise<RecommendationList> {
+  const params = new URLSearchParams({ limit: String(limit) });
+  return request(`/recommendations/generate?${params.toString()}`, {
+    method: "POST",
+    headers: authenticatedHeaders(),
+  });
+}
+export function createLearningPath(input: { objetivo: string; limite_cursos: number }): Promise<LearningPath> {
+  return request("/learning-paths", {
+    method: "POST",
+    headers: authenticatedHeaders(),
+    body: JSON.stringify(input),
+  });
+}
+export function getLearningPaths(offset = 0, limit = 20): Promise<LearningPathList> {
+  const params = new URLSearchParams({ limit: String(limit), offset: String(offset) });
+  return request(`/learning-paths?${params.toString()}`, { headers: authenticatedHeaders() });
+}
+export function getLearningPath(id: string): Promise<LearningPath> {
+  return request(`/learning-paths/${encodeURIComponent(id)}`, { headers: authenticatedHeaders() });
 }

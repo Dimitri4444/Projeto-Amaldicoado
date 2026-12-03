@@ -21,6 +21,9 @@ async def lifespan(app: FastAPI):
         await client.admin.command("ping")
         database = client[MONGODB_DATABASE]
         await database["users"].create_index("email", unique=True)
+        await database["learning_paths"].create_index(
+            [("usuario_id", 1), ("criado_em", -1)]
+        )
         await ensure_demo_courses(database)
     except PyMongoError:
         await client.close()

@@ -1,5 +1,7 @@
 ﻿"""Contrato da resposta do recomendador."""
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 from app.schemas.course import CourseResponse
@@ -14,3 +16,5 @@ class RecommendationItem(BaseModel):
 class RecommendationResponse(BaseModel):
     personalizada: bool
     items: list[RecommendationItem]
+    origem: Literal["baseline", "gemini"] = "baseline"
+    aviso: str | None = None
