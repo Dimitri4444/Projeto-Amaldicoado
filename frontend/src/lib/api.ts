@@ -28,7 +28,7 @@ export type RecommendationList = { personalizada: boolean; items: Recommendation
 export type RegisterInput = {
   nome: string; email: string; senha: string; interesses: string[]; objetivos_aprendizagem: string[];
 };
-export const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
+export const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000").replace(/\/$/, "");
 const TOKEN_KEY = "trilhas_access_token";
 
 export function saveAccessToken(token: string): void { window.sessionStorage.setItem(TOKEN_KEY, token); }
