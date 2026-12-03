@@ -6,7 +6,7 @@ from bson import ObjectId
 from fastapi import APIRouter, HTTPException, Query, Request, status
 
 from app.repositories.course_repository import CourseRepository
-from app.schemas.course import CourseDocument, CourseLevel, CourseListResponse, CourseResponse
+from app.schemas.course import CourseLevel, CourseListResponse, CourseResponse
 
 router = APIRouter(prefix="/courses", tags=["Cursos"])
 
@@ -30,7 +30,7 @@ async def listar_cursos(
         tags=tags,
     )
     return CourseListResponse(
-        items=[CourseDocument.model_validate(document) for document in documents],
+        items=[CourseResponse.model_validate(document) for document in documents],
         total=total,
         limit=limit,
         offset=offset,
@@ -45,4 +45,4 @@ async def obter_curso(course_id: str, request: Request) -> CourseResponse:
     document = await CourseRepository.from_request(request).get_by_id(ObjectId(course_id))
     if document is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Curso não encontrado.")
-    return CourseDocument.model_validate(document)
+    return CourseResponse.model_validate(document)

@@ -1,5 +1,7 @@
 ﻿"""Rotas de cadastro e login."""
 
+from datetime import datetime, timezone
+
 from fastapi import APIRouter, HTTPException, Request, status
 from pymongo.errors import DuplicateKeyError
 
@@ -19,6 +21,7 @@ async def register(user: UserCreate, request: Request) -> UserResponse:
         "senha_hash": hash_password(user.senha),
         "interesses": user.interesses,
         "objetivos_aprendizagem": user.objetivos_aprendizagem,
+        "criado_em": datetime.now(timezone.utc),
     }
     try:
         created = await repository.create(document)

@@ -7,7 +7,7 @@ export type Course = {
 export type CourseList = { items: Course[]; total: number; limit: number; offset: number };
 export type UserProfile = {
   _id: string; nome: string; email: string; interesses: string[];
-  objetivos_aprendizagem: string[]; criado_em: string;
+  objetivos_aprendizagem: string[]; criado_em: string | null;
 };
 export type CourseFilters = { categoria?: string; nivel?: string; tag?: string };
 export type InteractionHistoryItem = {

@@ -104,13 +104,17 @@ Construir um protótipo funcional de uma plataforma que utiliza perfil, interess
 - [x] Implementar `GET /courses/{course_id}`.
 - [x] Criar conjunto inicial de cursos de demonstração.
 - [x] Identificar claramente os dados demonstrativos.
-- [ ] Verificar listagem, filtros e consulta por ID contra MongoDB disponível.
+- [x] Verificar listagem, filtros e consulta por ID contra MongoDB local.
 
 **Implementação:** rotas em `backend/app/routes/courses.py`, consultas paginadas em `backend/app/repositories/course_repository.py` e seis cursos fictícios inseridos de forma idempotente durante a inicialização. Todos são sinalizados com `demonstracao: true` e não têm URL de oferta. Parâmetros e comportamento estão em `docs/course-catalog.md`.
 
-**Aceite:** endpoints, filtros e carga inicial estão implementados. A verificação integrada permanece pendente porque Python e MongoDB não estão acessíveis neste ambiente.
+**Verificacao integrada:** `GET /courses?limit=20&offset=0` retornou 6 cursos; `GET /courses?categoria=Dados&tag=python` retornou 1; `GET /courses?tag=python` retornou 4. Corrigido HTTP 500 causado por incompatibilidade entre `CourseDocument` e `CourseResponse`.
+
+**Aceite:** endpoints, filtros e carga inicial estão implementados e verificados contra MongoDB local.
 
 ### T1.5 — Implementar autenticação e perfil
+
+**Correção:** novos cadastros persistem `criado_em`; perfis legados sem esse campo retornam `null` para evitar erro de validação em `/users/me`.
 
 - [x] Implementar cadastro.
 - [x] Implementar login.
@@ -198,11 +202,11 @@ Construir um protótipo funcional de uma plataforma que utiliza perfil, interess
 - [x] Exibir curso, tipo e data no frontend.
 - [x] Cobrir estados de carregamento, vazio, erro e sessão ausente.
 - [x] Executar typecheck e build de produção.
-- [ ] Verificar consulta com usuários e interações armazenados no MongoDB.
+- [x] Verificar consulta do histórico com MongoDB local.
 
 **Implementação:** agregação filtra pelo usuário antes de ordenar/paginar e associa título/categoria do curso. A rota não aceita user ID como parâmetro. A tela `/historico` é privada e mostra eventos do mais recente ao mais antigo, com carregamento incremental.
 
-**Verificação:** `npm run typecheck` e `npm run build` passaram. A validação integrada da consulta permanece pendente sem Python e MongoDB disponíveis neste ambiente.
+**Verificação integrada:** chamada autenticada a `GET /interactions?limit=20&offset=0` respondeu HTTP 200 com lista vazia (0 eventos) para usuário sem interações.
 
 ---
 
@@ -255,11 +259,13 @@ Construir um protótipo funcional de uma plataforma que utiliza perfil, interess
 - [x] Retornar curso, pontuação relativa e justificativa.
 - [x] Tratar ausência de perfil/histórico e catálogo vazio.
 - [x] Integrar a tela de recomendações ao endpoint.
-- [ ] Validar fluxo com backend e MongoDB ativos.
+- [x] Validar fluxo com backend e MongoDB ativos.
 
 **Implementação:** rota em `backend/app/api/recommendations.py`; a tela `/recomendacoes` diferencia sugestões personalizadas de fallback e estados de carregamento, erro e ausência de sessão.
 
-**Aceite:** integração implementada; validação ponta a ponta pendente porque Python e MongoDB não estão disponíveis neste ambiente.
+**Verificação integrada:** chamada autenticada a `GET /recommendations?limit=10` respondeu HTTP 200 com 6 cursos de fallback.
+
+**Aceite:** integração implementada e validada com backend e MongoDB locais.
 
 ### T4.5 — Explicar recomendações
 

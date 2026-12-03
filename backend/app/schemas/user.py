@@ -57,7 +57,7 @@ class UserResponse(BaseModel):
     email: EmailStr
     interesses: list[str] = Field(default_factory=list)
     objetivos_aprendizagem: list[str] = Field(default_factory=list)
-    criado_em: datetime
+    criado_em: datetime | None = None
 
 
 class UserProfileUpdate(BaseModel):

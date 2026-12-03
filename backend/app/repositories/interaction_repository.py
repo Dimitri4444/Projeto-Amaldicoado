@@ -46,7 +46,8 @@ class InteractionRepository:
                 }
             },
         ]
-        items = await self.collection.aggregate(pipeline).to_list(length=limit)
+        cursor = await self.collection.aggregate(pipeline)
+        items = await cursor.to_list(length=limit)
         return items, total
 
     async def recent_for_user(self, user_id: ObjectId, *, limit: int = 100) -> list[dict[str, Any]]:

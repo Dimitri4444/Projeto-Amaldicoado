@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, Query, Request
 from app.core.security import get_current_user
 from app.repositories.course_repository import CourseRepository
 from app.repositories.interaction_repository import InteractionRepository
-from app.schemas.course import CourseDocument
+from app.schemas.course import CourseResponse
 from app.schemas.recommendation import RecommendationItem, RecommendationResponse
 from app.services.recommender import recommend_courses
 
@@ -25,7 +25,7 @@ async def listar_recomendacoes(
         personalizada=personalized,
         items=[
             RecommendationItem(
-                curso=CourseDocument.model_validate(item.course),
+                curso=CourseResponse.model_validate(item.course),
                 pontuacao_relativa=item.similarity,
                 justificativa=item.explanation,
             )
