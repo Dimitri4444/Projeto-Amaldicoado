@@ -16,3 +16,8 @@ async def ensure_demo_courses(database: Any) -> None:
             {"$setOnInsert": course},
             upsert=True,
         )
+        # Enrich older demo documents once, without replacing user edits or resources.
+        await collection.update_one(
+            {"_id": demo["_id"], "recursos": {"$exists": False}},
+            {"$set": {"recursos": course["recursos"]}},
+        )

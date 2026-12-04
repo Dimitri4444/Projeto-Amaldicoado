@@ -7,6 +7,13 @@ from pydantic import AnyHttpUrl, BaseModel, ConfigDict, Field
 from app.schemas.common import MongoId
 
 CourseLevel = Literal["iniciante", "intermediario", "avancado"]
+LearningResourceType = Literal["curso", "video", "documentacao"]
+
+
+class LearningResource(BaseModel):
+    titulo: str = Field(min_length=3, max_length=160)
+    tipo: LearningResourceType
+    url: AnyHttpUrl
 
 
 class CourseFields(BaseModel):
@@ -18,6 +25,7 @@ class CourseFields(BaseModel):
     carga_horaria_horas: float = Field(gt=0, le=1000)
     idioma: str = Field(default="pt-BR", min_length=2, max_length=20)
     url: AnyHttpUrl | None = None
+    recursos: list[LearningResource] = Field(default_factory=list, max_length=10)
     demonstracao: bool = True
 
 

@@ -20,6 +20,8 @@ O cliente usa o SDK Python oficial `google-genai` e a API de geração de conte�
 
 Cada etapa inclui um curso existente no catálogo, ordem, objetivo de aprendizagem e justificativa. O backend valida a resposta do modelo e só persiste cursos que pertencem à lista de candidatos. Se não houver Gemini, falhar a chamada ou ocorrer validação inválida, cria uma trilha do ranking local. O campo `origem` identifica `gemini` ou `baseline`.
 
+Cada `etapas[].curso` também inclui `recursos`: uma lista de links verificados cadastrados no catálogo, com título e tipo (`curso`, `video` ou `documentacao`). O Gemini não gera URLs. Cursos demonstrativos sem materiais associados retornam `recursos: []`; links cadastrados são materiais relacionados, não ofertas dos cursos fictícios.
+
 ## Dados enviados ao provedor
 
 Para recomendar cursos, são enviados interesses, objetivos de aprendizagem e metadados resumidos dos cursos candidatos. Para gerar uma trilha, também é enviado o objetivo informado no formulário. Nome, e-mail, senha e histórico completo de interações não são enviados. O histórico pode influenciar a seleção local dos candidatos, sem ser incluído no prompt.

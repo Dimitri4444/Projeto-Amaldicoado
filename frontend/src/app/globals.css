@@ -220,6 +220,10 @@ a.history-course:hover { color: var(--green); }
 .path-steps h3 a:hover { color: var(--green); }
 .path-steps p { margin: 0 0 5px; color: #536b5e; font-size: 12px; line-height: 1.6; }
 .path-steps small { color: #7b8980; font-size: 10px; line-height: 1.5; }
+.path-resources { display: grid; gap: 6px; margin: 11px 0 0; padding: 0; list-style: none; }
+.path-resources a { color: #236b4d; font-size: 12px; line-height: 1.5; text-decoration: underline; text-underline-offset: 2px; }
+.path-resources a:hover { color: #174b36; }
+.path-no-resources { margin: 10px 0 0; font-size: 11px; }
 @media (max-width: 760px) {
   .ai-action-row { align-items: flex-start; flex-direction: column; }
   .learning-path-layout { grid-template-columns: 1fr; }

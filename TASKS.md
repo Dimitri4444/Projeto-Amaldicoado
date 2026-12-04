@@ -300,6 +300,18 @@ Construir um protótipo funcional de uma plataforma que utiliza perfil, interess
 
 **Verificação:** resposta estruturada do Gemini validada contra o catálogo real. O endpoint respondeu HTTP 201 e salvou uma trilha de fallback durante erros 500 intermitentes do provedor. Recomendações autenticadas responderam HTTP 200 com `origem: gemini` em uma execução integrada. Contas de teste foram removidas.
 
+### T4.8 — Exibir materiais de estudo nas trilhas
+
+- [x] Definir recursos tipados no contrato dos cursos e validar URLs HTTP(S).
+- [x] Adicionar links verificados ao catálogo demonstrativo sem apresentá-los como ofertas dos cursos fictícios.
+- [x] Migrar documentos demonstrativos existentes sem sobrescrever recursos já cadastrados.
+- [x] Retornar recursos em cada etapa e manter compatibilidade com trilhas antigas.
+- [x] Exibir links de cursos, vídeos e documentação em nova aba com atributos seguros.
+
+**Implementação:** `CourseResponse` inclui `recursos`; o gerador de trilhas já serializa o curso completo. A tela `/trilhas` mostra os materiais do catálogo e um estado vazio quando não há links.
+
+**Verificação integrada:** após reiniciar a API, `GET /courses` retornou 6 cursos com recursos cadastrados; `POST /learning-paths` retornou HTTP 201 com 2 etapas e 4 links. A conta temporária usada no fluxo foi removida.
+
 ---
 
 ## Fase 5 — Testes e avaliação

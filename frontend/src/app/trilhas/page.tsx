@@ -115,6 +115,13 @@ export default function LearningPathsPage() {
               <span className="path-step-number">{step.ordem}</span>
               <div><h3><Link href={`/courses/${step.curso._id}`}>{step.curso.titulo}</Link></h3>
                 <p>{step.objetivo}</p><small>{step.justificativa}</small>
+                {step.curso.recursos?.length ? <ul className="path-resources" aria-label={`Materiais de estudo para ${step.curso.titulo}`}>
+                  {step.curso.recursos.map((resource) => <li key={resource.url}>
+                    <a href={resource.url} target="_blank" rel="noopener noreferrer">
+                      {resource.tipo === "video" ? "▶ Vídeo" : resource.tipo === "curso" ? "Curso" : "Documentação"}: {resource.titulo}
+                    </a>
+                  </li>)}
+                </ul> : <p className="muted-copy path-no-resources">Material de estudo ainda não cadastrado.</p>}
               </div>
             </li>)}</ol>
           </> : <StatePanel kind="empty" title="Sua trilha aparecerá aqui" detail="Gere uma trilha para ver cursos, etapas e justificativas." />}

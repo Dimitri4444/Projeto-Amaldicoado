@@ -13,6 +13,10 @@ DEMO_COURSES = (
         "carga_horaria_horas": 12,
         "idioma": "pt-BR",
         "url": None,
+        "recursos": [
+            {"titulo": "Curso de Python — Kaggle Learn", "tipo": "curso", "url": "https://www.kaggle.com/learn/python"},
+            {"titulo": "Tutorial oficial de Python", "tipo": "documentacao", "url": "https://docs.python.org/pt-br/3/tutorial/"},
+        ],
         "demonstracao": True,
     },
     {
@@ -25,6 +29,10 @@ DEMO_COURSES = (
         "carga_horaria_horas": 18,
         "idioma": "pt-BR",
         "url": None,
+        "recursos": [
+            {"titulo": "Curso de Pandas — Kaggle Learn", "tipo": "curso", "url": "https://www.kaggle.com/learn/pandas"},
+            {"titulo": "Tutoriais oficiais do pandas", "tipo": "documentacao", "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html"},
+        ],
         "demonstracao": True,
     },
     {
@@ -37,6 +45,10 @@ DEMO_COURSES = (
         "carga_horaria_horas": 16,
         "idioma": "pt-BR",
         "url": None,
+        "recursos": [
+            {"titulo": "Curso em vídeo: Python API com FastAPI", "tipo": "video", "url": "https://www.youtube.com/watch?v=0sOvCWFmrtA"},
+            {"titulo": "Tutorial oficial do FastAPI", "tipo": "documentacao", "url": "https://fastapi.tiangolo.com/tutorial/first-steps/"},
+        ],
         "demonstracao": True,
     },
     {
@@ -49,6 +61,10 @@ DEMO_COURSES = (
         "carga_horaria_horas": 20,
         "idioma": "pt-BR",
         "url": None,
+        "recursos": [
+            {"titulo": "Aprenda React", "tipo": "documentacao", "url": "https://react.dev/learn"},
+            {"titulo": "React com TypeScript", "tipo": "documentacao", "url": "https://react.dev/learn/typescript"},
+        ],
         "demonstracao": True,
     },
     {
@@ -61,6 +77,9 @@ DEMO_COURSES = (
         "carga_horaria_horas": 14,
         "idioma": "pt-BR",
         "url": None,
+        "recursos": [
+            {"titulo": "Curso de sistemas de recomendação — Google", "tipo": "curso", "url": "https://developers.google.com/machine-learning/recommendation"},
+        ],
         "demonstracao": True,
     },
     {
@@ -73,6 +92,9 @@ DEMO_COURSES = (
         "carga_horaria_horas": 10,
         "idioma": "pt-BR",
         "url": None,
+        "recursos": [
+            {"titulo": "Curso introdutório de MongoDB — MongoDB University", "tipo": "curso", "url": "https://learn.mongodb.com/learning-paths/introduction-to-mongodb"},
+        ],
         "demonstracao": True,
     },
 )

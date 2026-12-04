@@ -1,8 +1,9 @@
 export type ApiHealth = { sistema: string; status: string };
+export type LearningResource = { titulo: string; tipo: "curso" | "video" | "documentacao"; url: string };
 export type Course = {
   _id: string; titulo: string; descricao: string; categoria: string;
   nivel: "iniciante" | "intermediario" | "avancado"; tags: string[];
-  carga_horaria_horas: number; idioma: string; url: string | null; demonstracao: boolean;
+  carga_horaria_horas: number; idioma: string; url: string | null; recursos: LearningResource[]; demonstracao: boolean;
 };
 export type CourseList = { items: Course[]; total: number; limit: number; offset: number };
 export type UserProfile = {
