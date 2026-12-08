@@ -312,6 +312,16 @@ Construir um protótipo funcional de uma plataforma que utiliza perfil, interess
 
 **Verificação integrada:** após reiniciar a API, `GET /courses` retornou 6 cursos com recursos cadastrados; `POST /learning-paths` retornou HTTP 201 com 2 etapas e 4 links. A conta temporária usada no fluxo foi removida.
 
+### T4.9 — Exibir artigos relacionados aos cursos recomendados
+
+- [x] Selecionar artigos e guias gratuitos de fontes oficiais para os cursos demonstrativos.
+- [x] Exibir os links de artigos nos cartões correspondentes em `/recomendacoes`.
+- [x] Incluir os artigos no catálogo de recursos e nas trilhas.
+- [x] Atualizar documentos demonstrativos existentes sem duplicar links ou substituir recursos.
+- [ ] Conferir visualmente os links com o backend e MongoDB locais ativos.
+
+**Implementação:** cada curso demonstrativo recebeu um artigo/guia oficial relacionado. O seeder adiciona esses recursos idempotentemente aos documentos existentes. A tela de recomendações exibe os artigos sem dependência de API externa ou chave.
+
 ---
 
 ## Fase 5 — Testes e avaliação

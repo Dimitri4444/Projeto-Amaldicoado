@@ -1,5 +1,5 @@
 export type ApiHealth = { sistema: string; status: string };
-export type LearningResource = { titulo: string; tipo: "curso" | "video" | "documentacao"; url: string };
+export type LearningResource = { titulo: string; tipo: "curso" | "video" | "documentacao" | "artigo"; url: string };
 export type Course = {
   _id: string; titulo: string; descricao: string; categoria: string;
   nivel: "iniciante" | "intermediario" | "avancado"; tags: string[];

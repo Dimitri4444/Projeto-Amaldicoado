@@ -22,7 +22,8 @@ export default function RecommendationsPage() {
     setState("loading");
     setError("");
     try {
-      setResult(await getMyRecommendations());
+      const recommendations = await getMyRecommendations();
+      setResult(recommendations);
       setState("ready");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Não foi possível carregar as recomendações.");
@@ -34,7 +35,8 @@ export default function RecommendationsPage() {
     setState("loading");
     setError("");
     try {
-      setResult(await generateMyAIRecommendations());
+      const recommendations = await generateMyAIRecommendations();
+      setResult(recommendations);
       setState("ready");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Não foi possível gerar recomendações.");
@@ -80,6 +82,14 @@ export default function RecommendationsPage() {
           <div className="recommendation-footer"><span>{item.curso.nivel} · {item.curso.carga_horaria_horas} h</span>
             {result.personalizada && item.pontuacao_relativa !== null && <span className="relative-score">Similaridade relativa: {Math.round(item.pontuacao_relativa * 100)}%</span>}
           </div>
+          {item.curso.recursos.some((resource) => resource.tipo === "artigo") && <section className="course-article-section" aria-label={`Artigos para ${item.curso.titulo}`}>
+            <h3>Artigos para continuar aprendendo</h3>
+            <ul>{item.curso.recursos.filter((resource) => resource.tipo === "artigo").map((resource) => <li key={resource.url}>
+              <a href={resource.url} target="_blank" rel="noopener noreferrer">
+                <span><strong>{resource.titulo}</strong><small>Artigo recomendado · abrir em nova aba</small></span>
+              </a>
+            </li>)}</ul>
+          </section>}
         </article>)}</div>
         <p className="score-note">A pontuação local é uma similaridade relativa; não representa precisão nem garantia de qualidade.</p>
       </>}

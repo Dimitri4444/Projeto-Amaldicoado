@@ -118,7 +118,7 @@ export default function LearningPathsPage() {
                 {step.curso.recursos?.length ? <ul className="path-resources" aria-label={`Materiais de estudo para ${step.curso.titulo}`}>
                   {step.curso.recursos.map((resource) => <li key={resource.url}>
                     <a href={resource.url} target="_blank" rel="noopener noreferrer">
-                      {resource.tipo === "video" ? "▶ Vídeo" : resource.tipo === "curso" ? "Curso" : "Documentação"}: {resource.titulo}
+                      {resource.tipo === "video" ? "▶ Vídeo" : resource.tipo === "curso" ? "Curso" : resource.tipo === "artigo" ? "Artigo" : "Documentação"}: {resource.titulo}
                     </a>
                   </li>)}
                 </ul> : <p className="muted-copy path-no-resources">Material de estudo ainda não cadastrado.</p>}

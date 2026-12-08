@@ -7,7 +7,7 @@ from pydantic import AnyHttpUrl, BaseModel, ConfigDict, Field
 from app.schemas.common import MongoId
 
 CourseLevel = Literal["iniciante", "intermediario", "avancado"]
-LearningResourceType = Literal["curso", "video", "documentacao"]
+LearningResourceType = Literal["curso", "video", "documentacao", "artigo"]
 
 
 class LearningResource(BaseModel):

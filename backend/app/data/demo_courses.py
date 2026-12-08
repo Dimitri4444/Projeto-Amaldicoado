@@ -14,6 +14,7 @@ DEMO_COURSES = (
         "idioma": "pt-BR",
         "url": None,
         "recursos": [
+            {"titulo": "Tutorial oficial de Python: introdução à linguagem", "tipo": "artigo", "url": "https://docs.python.org/pt-br/3/tutorial/"},
             {"titulo": "Curso de Python — Kaggle Learn", "tipo": "curso", "url": "https://www.kaggle.com/learn/python"},
             {"titulo": "Tutorial oficial de Python", "tipo": "documentacao", "url": "https://docs.python.org/pt-br/3/tutorial/"},
         ],
@@ -30,6 +31,7 @@ DEMO_COURSES = (
         "idioma": "pt-BR",
         "url": None,
         "recursos": [
+            {"titulo": "Tutoriais introdutórios do pandas", "tipo": "artigo", "url": "https://pandas.pydata.org/pandas-docs/stable/getting_started/intro_tutorials/"},
             {"titulo": "Curso de Pandas — Kaggle Learn", "tipo": "curso", "url": "https://www.kaggle.com/learn/pandas"},
             {"titulo": "Tutoriais oficiais do pandas", "tipo": "documentacao", "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html"},
         ],
@@ -46,6 +48,7 @@ DEMO_COURSES = (
         "idioma": "pt-BR",
         "url": None,
         "recursos": [
+            {"titulo": "Primeiros passos com FastAPI", "tipo": "artigo", "url": "https://fastapi.tiangolo.com/tutorial/first-steps/"},
             {"titulo": "Curso em vídeo: Python API com FastAPI", "tipo": "video", "url": "https://www.youtube.com/watch?v=0sOvCWFmrtA"},
             {"titulo": "Tutorial oficial do FastAPI", "tipo": "documentacao", "url": "https://fastapi.tiangolo.com/tutorial/first-steps/"},
         ],
@@ -62,6 +65,7 @@ DEMO_COURSES = (
         "idioma": "pt-BR",
         "url": None,
         "recursos": [
+            {"titulo": "React com TypeScript", "tipo": "artigo", "url": "https://react.dev/learn/typescript"},
             {"titulo": "Aprenda React", "tipo": "documentacao", "url": "https://react.dev/learn"},
             {"titulo": "React com TypeScript", "tipo": "documentacao", "url": "https://react.dev/learn/typescript"},
         ],
@@ -78,6 +82,7 @@ DEMO_COURSES = (
         "idioma": "pt-BR",
         "url": None,
         "recursos": [
+            {"titulo": "Visão geral de sistemas de recomendação", "tipo": "artigo", "url": "https://developers.google.com/machine-learning/recommendation/overview/types"},
             {"titulo": "Curso de sistemas de recomendação — Google", "tipo": "curso", "url": "https://developers.google.com/machine-learning/recommendation"},
         ],
         "demonstracao": True,
@@ -93,6 +98,7 @@ DEMO_COURSES = (
         "idioma": "pt-BR",
         "url": None,
         "recursos": [
+            {"titulo": "Operações CRUD no MongoDB", "tipo": "artigo", "url": "https://www.mongodb.com/docs/manual/crud/"},
             {"titulo": "Curso introdutório de MongoDB — MongoDB University", "tipo": "curso", "url": "https://learn.mongodb.com/learning-paths/introduction-to-mongodb"},
         ],
         "demonstracao": True,
